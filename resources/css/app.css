@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 🔹 Animations and form styling */
+@layer components {
+    @keyframes fade-in-up {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .animate-fade-in-up {
+        animation: fade-in-up 0.6s ease-out both;
+    }
+}
+
+/* 🔹 Background gradient */
+body {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    background-attachment: fixed;
+    font-family: 'Inter', sans-serif;
+}

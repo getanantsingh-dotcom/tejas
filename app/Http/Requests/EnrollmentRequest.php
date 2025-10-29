@@ -1,0 +1,15 @@
+<?php
+namespace App\Http\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class EnrollmentRequest extends FormRequest
+{
+    public function authorize(): bool { return $this->user()?->isAdmin() ?? false; }
+    public function rules(): array {
+        return [
+            'student_id' => ['required','exists:users,id'],
+            'course_id' => ['required','exists:courses,id'],
+        ];
+    }
+}
